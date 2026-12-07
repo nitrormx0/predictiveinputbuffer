@@ -62,6 +62,7 @@ private:
     // Tracks actual physical mouse state vs what PlayLayer currently has active
     bool m_physicalHolding = false;
     bool m_gameHolding = false;
+    bool m_inputIsPlayer1 = true;
 
     // F6 Cycle State (Starts on Stage 0: 2 ticks Normal / 2 ticks Wave)
     int  m_presetIndex = 0;
@@ -135,6 +136,7 @@ public:
     void resetInput() {
         m_waitTicks = -1;
         m_bufferedPush = true;
+        m_inputIsPlayer1 = true;
         m_queuedOpposite = false;
         m_physicalHolding = false;
         m_gameHolding = false;
@@ -332,8 +334,9 @@ public:
         bool isDual = pl->m_gameState.m_isDualMode && pl->m_player2 != nullptr;
         bool isTwoPlayerControl = pl->m_level && pl->m_level->m_twoPlayerMode;
 
-        // Keep Player 2 synced with Player 1 in 1-player Dual mode
-        if (!isPlayer1) {
+        // Either input channel can jump in single-player mode.
+        // Preserve the existing second-player handling in dual mode.
+        if (!isPlayer1 && (isDual || isTwoPlayerControl)) {
             if (isDual && !isTwoPlayerControl && (m_waitTicks >= 0 || m_waitTicks == -2)) {
                 return false;
             }
@@ -344,6 +347,7 @@ public:
         PlayerObject* p2 = isDual ? pl->m_player2 : nullptr;
         if (!p1 || p1->m_isDead || (p2 && p2->m_isDead)) return true;
 
+        if (m_waitTicks == -1) m_inputIsPlayer1 = isPlayer1;
         m_physicalHolding = push;
         if (!m_enabled) {
             m_gameHolding = push;
@@ -535,8 +539,8 @@ public:
     void m_SimFireButton(PlayLayer* pl, bool push) {
         m_firingBuffered = true;
         m_gameHolding = push;
-        pl->handleButton(push, 1, true);
-        if (pl->m_gameState.m_isDualMode && (!pl->m_level || !pl->m_level->m_twoPlayerMode)) {
+        pl->handleButton(push, 1, m_inputIsPlayer1);
+        if (m_inputIsPlayer1 && pl->m_gameState.m_isDualMode && (!pl->m_level || !pl->m_level->m_twoPlayerMode)) {
             pl->handleButton(push, 1, false);
         }
         m_firingBuffered = false;
@@ -557,8 +561,10 @@ $on_mod(Loaded) {
     printf(" [InputBuffer] Press F6 in-level to cycle: 2/2 -> 4/4 -> 8/8 -> 16/8 -> OFF\n");
     printf(" [InputBuffer] Port to Geode 6/2.2091 by: @n1tr0rmx_\n");
     printf("============================================================\n");
-#endif
+    Mod::get()->setSettingValue<std::string>("buffer-stage", "2 / 2");
+#else
     s_sim.setPresetFromSetting(Mod::get()->getSettingValue<std::string>("buffer-stage"));
+#endif
     listenForSettingChanges<std::string>("buffer-stage", [](std::string value) {
         s_sim.setPresetFromSetting(value);
     });
