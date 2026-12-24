@@ -6,7 +6,9 @@
  <a href="https://github.com/nitrormx0/predictiveinputbuffer">Predictive Input Buffer</a>
 </h1>
 
-A Geometry Dash mod that helps with slightly early inputs. It compares your immediate trajectory with a few short delays and can postpone a press or release if the simulation predicts better survival.
+<p align="center">
+  A Geometry Dash mod that helps with slightly early inputs. It compares your immediate trajectory with a few short delays and can postpone a press or release if the simulation predicts better survival.
+</p>
 
 | Requirement | Version |
 | --- | --- |
@@ -50,7 +52,7 @@ Enter the discord by clicking this link:
 ## Credits
 
 - **lilWC** - Original mod
-- **@n1tr0rmx_** (Discord) - Port to Geometry Dash 2.2091, Geode 6.0.0 and Android version.
+- **@n1tr0rmx_** (Discord) - Port to Geometry Dash 2.2091, Android version and bug fixes.
 
 
 ## Android builds
