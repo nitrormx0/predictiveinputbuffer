@@ -1,4 +1,10 @@
-# Predictive Input Buffer
+ <p align="center">
+  <img src="./logo.png" alt="PIB logo" width="160">
+</p>
+
+<h1 align="center">
+ <a href="https://github.com/nitrormx0/predictiveinputbuffer">Predictive Input Buffer</a>
+</h1>
 
 A Geometry Dash mod that helps with slightly early inputs. It compares your immediate trajectory with a few short delays and can postpone a press or release if the simulation predicts better survival.
 
