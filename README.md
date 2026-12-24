@@ -10,6 +10,8 @@
   A Geometry Dash mod that helps with slightly early inputs. It compares your immediate trajectory with a few short delays and can postpone a press or release if the simulation predicts better survival.
 </p>
 
+---
+
 | Requirement | Version |
 | --- | --- |
 | Geometry Dash | 2.2091 |
